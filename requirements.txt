@@ -1,0 +1,11 @@
+# Core
+torch>=2.0
+monai>=1.3          # optional but recommended — enables pretrained-weight loading path in model.py
+SimpleITK>=2.2
+numpy
+pandas
+scipy
+scikit-learn
+PyYAML
+openpyxl            # for reading culture_inp.xlsx
+tqdm

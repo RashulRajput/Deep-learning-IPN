@@ -1,0 +1,83 @@
+seed: 2026
+paths:
+  image_dir: ./data/IMAGE
+  mask_dir: ./data/LABEL
+  labels_xlsx: ./data/culture_labels.xlsx
+  labels_csv: null
+  output_root: ./results
+  known_exclusions:
+  - IPN_PGI_0062
+  - IPN_PGI_0068
+  - IPN_PGI_0083
+  - IPN_PGI_0084
+  - IPN_PGI_0085
+preprocessing:
+  resample_spacing_mm:
+  - 1.5
+  - 1.5
+  - 1.5
+  image_interpolator: linear
+  mask_interpolator: nearest
+  crop_margin_mm: 15
+  min_crop_size_mm:
+  - 96
+  - 96
+  - 96
+  output_size_voxels:
+  - 96
+  - 96
+  - 96
+  hu_clip:
+  - -500
+  - 250
+  normalize: minmax_0_1
+  fixed_crop_size_mm:
+  - 272
+  - 192
+  - 272
+augmentation:
+  enabled_in_training_only: true
+  random_rotation_deg: 0
+  random_flip_lr: false
+  random_intensity_shift_scale: 0.05
+  random_translation_voxels: 3
+model:
+  architecture: resnet3d_18
+  input_channels: 2
+  pretrained_source: medicalnet
+  pretrained_weights_path: null
+  dropout: 0.3
+  attention:
+    type: attention_mil_patches
+    patch_size:
+    - 1
+    - 1
+    - 1
+  freeze_backbone: false
+training:
+  gpu_ids:
+  - 0
+  backbone_lr: 0.0001
+  head_lr: 0.001
+  optimizer: adamw
+  weight_decay: 0.0001
+  max_epochs: 150
+  early_stopping_patience: 40
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  num_workers: 8
+  disable_weight_decay: false
+  disable_early_stopping: false
+  disable_augmentation: false
+cross_validation:
+  test_set_fraction: 0.2
+  n_folds: 5
+  repeats: 1
+  stratify_by: culture_label
+permutation_test:
+  n_shuffles: 50
+evaluation:
+  bootstrap_resamples: 2000
+  bootstrap_ci:
+  - 2.5
+  - 97.5

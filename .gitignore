@@ -1,0 +1,11 @@
+# Local data and generated artifacts
+data/
+results/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
