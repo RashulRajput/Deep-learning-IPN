@@ -49,3 +49,7 @@ python scripts/04_evaluate_locked_test.py \
 ```
 
 `results/`, checkpoints, local data, and Python cache files are ignored by Git.
+
+## Radiomics
+
+The CT feature extraction, culture and gas-label audit, and model comparison workflows are documented in [radiomics/README.md](radiomics/README.md).

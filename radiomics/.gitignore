@@ -1,0 +1,17 @@
+**/data/
+**/DATA1/
+**/inputs/
+**/features/
+**/results/
+**/reproductions/
+**/logs/
+**/.runtime/
+**/__pycache__/
+**/.ipynb_checkpoints/
+*.nii
+*.nii.gz
+*.csv
+*.xlsx
+*.joblib
+*.log
+*.pyc
